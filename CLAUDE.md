@@ -10,7 +10,7 @@
 ## 구조
 ```
 data/site.ts                 이름·소개·일하는 방식·이메일·GitHub·Blog·이력서·기술 스택
-data/projects.ts             프로젝트 4개 내용 전부 (배열 순서 = 번호 = 이전/다음 순서)
+data/projects.ts             프로젝트 5개 내용 전부 (배열 순서 = 번호 = 이전/다음 순서)
 app/page.tsx                 메인 (Hero → 프로젝트 카드 → About → Contact)
 app/projects/[slug]/page.tsx 상세 템플릿 1개 (헤더 → 01 소개 → 02 문제 해결 → 03 고도화 → 이전/다음)
 app/globals.css              색 토큰(@theme), --color-accent 하나로 강조색 변경

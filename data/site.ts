@@ -9,7 +9,8 @@ export const site = {
   email: "herjun802@naver.com",
   github: "https://github.com/elvinleeys",
   blog: "https://velog.io/@herjun802/posts",
-  resume: "/resume.pdf", // PDF를 public/resume.pdf에 넣고 "/resume.pdf"로 바꾸기
+  resume: "/resume.pdf",
+  portfolio: "/portfolio.pdf",
   skills: [
     { group: "Frontend", items: ["TypeScript", "JavaScript", "React", "Next.js", "React Query", "Zustand", "Redux Toolkit", "TailwindCSS", "Storybook"] },
     { group: "Backend", items: ["Node.js", "Express.js", "MongoDB", "Supabase"] },

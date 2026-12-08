@@ -7,7 +7,7 @@ export function Shot({ shot, className }: { shot: ShotData; className: string })
   if (Array.isArray(shot.image)) {
     return (
       // min-h-0: 세로로 긴 이미지가 칸을 늘리지 않고 칸 비율(aspect)이 높이를 정하게 한다
-      <div className={`flex min-h-0 items-center justify-center gap-3 overflow-hidden bg-thumb p-4 ${shot.stack ? "flex-col" : ""} ${className}`}>
+      <div className={`flex min-h-0 items-center justify-center gap-3 overflow-hidden bg-white p-4 ${shot.stack ? "flex-col" : ""} ${className}`}>
         {shot.image.map((src, n) => (
           <img
             key={src}

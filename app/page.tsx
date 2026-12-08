@@ -21,8 +21,11 @@ export default function Home() {
             <a href="#projects">Projects</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
-            <a href={asset(site.resume)} className="inline-flex h-11 items-center rounded-full border border-ink px-[18px]">
+            <a href={asset(site.resume)} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center rounded-full border border-ink px-[18px]">
               이력서 PDF
+            </a>
+            <a href={asset(site.portfolio)} target="_blank" rel="noopener noreferrer" className="-ml-5 inline-flex h-11 items-center rounded-full border border-ink px-[18px]">
+              포트폴리오 PDF
             </a>
           </div>
         </nav>
