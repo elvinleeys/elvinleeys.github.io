@@ -9,7 +9,7 @@ export const site = {
   email: "herjun802@naver.com",
   github: "https://github.com/elvinleeys",
   blog: "https://velog.io/@herjun802/posts",
-  resume: "/resume.pdf",
+  resume: "/resume.pdf?v=20261214",
   portfolio: "/portfolio.pdf",
   skills: [
     { group: "Frontend", items: ["TypeScript", "JavaScript", "React", "Next.js", "React Query", "Zustand", "Redux Toolkit", "TailwindCSS", "Storybook"] },
