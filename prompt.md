@@ -317,3 +317,13 @@ src\app\projects\[slug]\page.tsx (23:10)
 ```
 커밋해줘
 ```
+
+### 2026-12-22, 파비콘 적용
+
+```
+c:\portfolio\favicon 경로에 favicon을 첨부했으니 적당한 이미지를 public 폴더로 옮긴 후 적용해줘
+```
+
+```
+favicon 폴더를 삭제하고 나머지 파비콘 변경을 커밋해줘
+```

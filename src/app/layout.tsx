@@ -18,6 +18,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   title: profile.siteTitle,
   description: profile.hero.intro.join(" "),
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
+  manifest: "/site.webmanifest",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
