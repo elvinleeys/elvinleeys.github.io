@@ -22,6 +22,7 @@ export type Block =
   | { type: "code"; code: string }
   | { type: "table"; title: string; columns?: [string, string, string]; rows: [string, string, string][] } // 기본 제목: 항목, 개선 전, 개선 후
   | { type: "bars"; title: string; groups: { title?: string; bars: Bar[] }[] }
-  | { type: "checks"; title: string; items: string[] };
+  | { type: "checks"; title: string; items: string[] }
+  | { type: "roles"; rows: { feature: string; point: string; mine: string; ai: string }[] }; // 내가 한 일, AI가 한 일
 
 export type Bar = { label: string; value: string; percent: number; before?: boolean }; // percent: 막대 길이 0~100

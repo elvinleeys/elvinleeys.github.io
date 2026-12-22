@@ -79,8 +79,8 @@ export const oneul: ProjectDetail = {
       {
         feature: "Reaction 재설계",
         point: "문제 발견, 구조 결정",
-        mine: "유저 이메일 배열을 화면에서 하나씩 찾아 반응 여부를 판단하는 방식이 화면에 부담이 된다고 판단, Collection 분리를 검토하고 낙관적 업데이트와 롤백 적용을 제안, 받은 코드를 직접 실행하며 오류 확인",
-        ai: "Collection 분리 조언, /reaction 하나로 통합하는 방식 제안, 코드 작성",
+        mine: "유저 이메일 배열을 화면에서 하나씩 찾아 반응 여부를 판단하는 방식이 화면에 부담이 된다고 판단, Collection 분리를 검토, endpoint를 하나로 통합하는 방향과 낙관적 업데이트, 롤백, React.memo 적용을 제안, 받은 코드를 직접 실행하며 오류 확인",
+        ai: "Collection 분리 조언, 통합 API와 화면 코드 초안 작성",
       },
       {
         feature: "서버 데이터 캐시",
@@ -131,8 +131,8 @@ export const oneul: ProjectDetail = {
   ],
   metrics: [
     { label: "Reaction endpoint", before: "10개", after: "1개", replaced: true },
-    { label: "게시글 조회 응답 크기", before: "개선 전 대비", after: "약 85% 감소" },
-    { label: "댓글 수정 요청", before: "개선 전 대비", after: "약 78% 감소" },
+    { label: "반응 API 응답 크기", before: "개선 전 대비", after: "약 85% 감소" },
+    { label: "댓글 수정 시 댓글 조회", before: "9회", after: "2회", replaced: true },
     { label: "SearchPage 코드", before: "822줄", after: "109줄", replaced: true },
   ],
   retrospective: {

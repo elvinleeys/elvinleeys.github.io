@@ -3,37 +3,302 @@ import type { Episode } from "./types.ts";
 // 배열 순서 = 화 번호. 뒤에 추가하면 목록과 이전/다음 화가 자동으로 맞춰진다.
 export const oneul: Episode[] = [
   {
+    title: "반응 종류마다 늘어나는 API",
+    summary: "endpoint 10개 → 1개",
+    measured: true,
+    tags: ["백엔드", "API 설계"],
+    video: { placeholder: "반응 API 통합 전후 비교" },
+    thumbnail: { placeholder: "Reaction API" },
+    problem: [
+      "반응 5종마다 반응 API와 취소 API가 따로 있어 endpoint가 10개였습니다.",
+      "반응 종류를 추가하거나 삭제할 때마다 API도 2개씩 함께 바꿔야 했습니다.",
+    ],
+    cause: [
+      "처음 구현할 때는 실수를 줄이려고 반응 API를 이벤트 종류마다 1:1로 연결하는 구조를 택했습니다.",
+      "하지만 하는 일은 모두 '반응을 바꾸는 것'으로 같은데 반응 종류와 동작을 주소로 구분하다 보니, 확장성에 우려가 생겼습니다.",
+    ],
+    solution: [
+      {
+        type: "steps",
+        items: [
+          "endpoint를 PUT /reaction 하나로 통합하고, 게시글과 반응 종류를 요청 본문으로 받게 했습니다.",
+          "서버에 허용된 반응 목록을 두고, 목록에 없는 반응은 400으로 거절하게 했습니다.",
+        ],
+      },
+      {
+        type: "code",
+        code: `// 허용된 반응 목록. 종류가 바뀌면 이 목록을 고친다
+export const REACTION_TYPES = ["heart", "like", "smile", "sad", "angry"];
+
+// PUT /reaction
+const setOurTodayReaction = async (req, res) => {
+  const { id, reactionType, reacted } = req.body;
+
+  if (!REACTION_TYPES.includes(reactionType)) {
+    return res.status(400).json({
+      message: "유효하지 않은 reaction type 입니다.",
+    });
+  }
+  // … 반응 저장 또는 삭제
+};`,
+      },
+      {
+        type: "roles",
+        rows: [
+          {
+            feature: "반응 API 통합",
+            point: "문제 발견, 방향 제시",
+            mine: "반응 종류마다 API가 늘어나는 문제를 발견하고 하나로 통합하는 방향을 제시, 받은 코드를 적용한 뒤 직접 실행하며 오류 확인",
+            ai: "통합 API와 허용 목록 검증 코드 초안 작성",
+          },
+        ],
+      },
+    ],
+    result: [
+      "endpoint가 10개에서 1개로 줄었고, 반응 종류가 바뀌어도 새 API를 만들지 않고 서버의 허용 목록과 화면의 아이콘 목록만 고치면 됩니다.",
+      {
+        type: "table",
+        title: "구조 변화",
+        rows: [
+          ["반응 API", "종류별 반응 5개, 취소 5개", "PUT /reaction 1개"],
+          ["반응 종류 추가", "API 2개와 화면 아이콘 추가", "서버 허용 목록과 화면 아이콘에 추가"],
+        ],
+      },
+    ],
+    learned: [{ type: "aside", text: "[작성]" }],
+  },
+  {
+    title: "반응 하나에 게시글 목록 전체가 리렌더링",
+    summary: "목록 전체 → 반응한 게시글만 리렌더링",
+    measured: true,
+    tags: ["프론트엔드", "렌더링 성능"],
+    video: { placeholder: "반응 클릭 화면 녹화, React Profiler 캡처" },
+    thumbnail: { placeholder: "Reaction 화면" },
+    problem: [
+      "게시글 하나에 반응을 눌렀는데, 개발자 도구의 하이라이트 기능으로 보니 게시글 목록 전체가 다시 그려졌습니다. 이때 렌더링에 평균 4~14ms가 걸렸습니다.",
+    ],
+    cause: [
+      "반응을 누를 때마다 게시글 목록 전체를 다시 요청해, 목록 데이터가 통째로 새것으로 바뀌었습니다.",
+      "게시글 카드에는 이전 데이터와 비교해 다시 그리기를 건너뛰는 처리(메모이제이션)가 없어, 내용이 그대로인 카드까지 함께 그려졌습니다.",
+    ],
+    solution: [
+      {
+        type: "steps",
+        items: [
+          "RTK Query의 낙관적 업데이트로 서버 응답을 기다리지 않고 캐시에서 반응한 게시글만 먼저 바꿔, 목록 전체를 다시 요청하지 않게 했습니다.",
+          "요청이 실패하면 바꾸기 전 상태로 되돌리게 했습니다.",
+          "게시글 카드에 React.memo를 적용해, 내용이나 반응, 댓글 수가 바뀐 카드만 다시 그리게 했습니다.",
+        ],
+      },
+      {
+        type: "code",
+        code: `// 서버 응답 전에 이 게시글의 반응만 먼저 바꾼다
+const patches = patchAll((post) => {
+  post.reactions[type].count += reacted ? -1 : 1;
+  post.reactions[type].reacted = !reacted;
+});
+
+try {
+  const { data } = await queryFulfilled;
+  // 서버가 돌려준 최신 값으로 맞춘다
+  patchAll((post) => {
+    post.reactions = data.reactions;
+  });
+} catch {
+  // 실패하면 되돌린다
+  patches.forEach((patch) => patch.undo());
+}`,
+      },
+      {
+        type: "roles",
+        rows: [
+          {
+            feature: "낙관적 업데이트",
+            point: "문제 발견, 적용 제안",
+            mine: "반응을 누르면 목록 전체가 다시 그려지는 것을 개발자 도구의 하이라이트 기능으로 발견하고, 낙관적 업데이트와 실패 시 롤백을 제안",
+            ai: "RTK Query 캐시 갱신과 롤백 코드 작성",
+          },
+          {
+            feature: "렌더링 범위",
+            point: "적용 제안, 결과 확인",
+            mine: "게시글 카드에 React.memo를 적용하자고 제안하고, 반응한 게시글만 다시 그려지는지 확인",
+            ai: "React.memo 비교 조건 코드 작성",
+          },
+        ],
+      },
+    ],
+    result: [
+      "반응을 누르면 서버 응답을 기다리지 않고 화면에 바로 반영되며, 목록 전체가 아니라 반응한 게시글만 다시 그려집니다.",
+      {
+        type: "table",
+        title: "구조 변화",
+        rows: [
+          ["다시 그려지는 범위", "게시글 목록 전체", "반응한 게시글만"],
+          ["평균 렌더링 시간", "4~14ms", "2~5ms"],
+        ],
+      },
+      {
+        type: "note",
+        text: "게시글이 적은 환경이라 렌더링 시간 차이는 미세했고, 다시 그려지는 범위를 줄인 데 의미를 두었습니다.",
+      },
+    ],
+    learned: [{ type: "aside", text: "[작성]" }],
+  },
+  {
+    title: "내 반응을 찾으려고 배열 전체를 탐색",
+    summary: "반응 API 응답 약 85% 감소",
+    measured: true,
+    tags: ["백엔드", "데이터 구조"],
+    video: { placeholder: "반응 저장 구조 비교, 응답 크기 비교" },
+    thumbnail: { placeholder: "Reaction 데이터" },
+    problem: [
+      "게시글 안에 반응 종류별로 사용자 이메일 배열을 두고, 배열에 내 이메일이 있는지로 반응 여부를 판단했습니다.",
+      "내 반응을 확인하려면 배열을 처음부터 탐색해야 했습니다(게시글의 반응 수가 N개면 O(N)).",
+      "반응 API도 이메일 배열이 담긴 게시글 전체를 돌려주어 응답이 컸습니다(225~288B).",
+    ],
+    cause: [
+      "반응이 게시글 데이터 안에 묶여 있어 특정 사용자의 반응만 따로 찾을 수 없었고, 화면이 배열을 모두 받아 직접 비교해야 했습니다.",
+    ],
+    solution: [
+      {
+        type: "steps",
+        items: [
+          "반응을 별도 collection으로 분리해, 반응 하나를 문서 하나로 저장했습니다.",
+          "AI가 만든 코드 초안에는 {게시글, 사용자, 반응 종류} 복합 unique 인덱스가 포함되어 있어, 추가하거나 취소할 반응을 한 건만 찾고 중복 저장도 막을 수 있었습니다.",
+          "목록을 조회할 때는 서버가 반응을 집계해, 반응별 개수와 내가 눌렀는지만 응답하게 했습니다.",
+        ],
+      },
+      {
+        type: "code",
+        code: `const reactionSchema = new Schema({
+  postId: { type: Schema.Types.ObjectId, ref: "OurToday", required: true },
+  userEmail: { type: String, ref: "User", required: true },
+  type: { type: String, enum: REACTION_TYPES, required: true },
+});
+
+// 같은 사용자가 같은 반응을 두 번 남기지 못하게 한다
+reactionSchema.index(
+  { postId: 1, userEmail: 1, type: 1 },
+  { unique: true },
+);`,
+      },
+      {
+        type: "roles",
+        rows: [
+          {
+            feature: "반응 데이터 분리",
+            point: "문제 인식, 구조 검토",
+            mine: "알고리즘을 공부하며 배열에서 이메일을 찾는 방식이 부담이 된다고 판단해 별도 collection 분리를 검토, 받은 코드를 직접 실행하며 오류 확인",
+            ai: "collection 분리 조언, 복합 unique 인덱스와 서버 집계를 포함한 코드 초안 작성",
+          },
+        ],
+      },
+    ],
+    result: [
+      "반응을 추가하거나 취소할 때 배열을 탐색하지 않고 인덱스로 해당 반응 한 건을 찾습니다. 반응 API가 게시글 전체 대신 바뀐 반응만 돌려주면서 응답 크기도 약 85% 줄었습니다.",
+      {
+        type: "table",
+        title: "구조 변화",
+        rows: [
+          ["반응 저장", "게시글 안의 이메일 배열", "별도 collection, 반응마다 문서 하나"],
+          ["반응 한 건 찾기", "배열 탐색 O(N), N은 게시글의 반응 수", "인덱스 탐색 O(log M), M은 전체 반응 수"],
+          ["개수와 내 반응 표시", "화면이 배열을 받아 직접 비교", "서버가 집계해 개수와 반응 여부만 응답"],
+        ],
+      },
+      {
+        type: "note",
+        text: "응답 크기는 2026년 5월 개선 당시의 값입니다. 이후 다른 사용자의 반응까지 맞추려고 최신 집계를 함께 돌려주도록 바꿔, 지금 응답은 그때보다 큽니다.",
+      },
+    ],
+    learned: [{ type: "aside", text: "[작성]" }],
+  },
+  {
     title: "같은 조회 API를 계속 다시 부르는 문제",
-    summary: "게시글 생성 요청 약 45% 감소",
+    summary: "게시글 조회 11회 → 6회 / 댓글 조회 9회 → 2회",
     measured: true,
     tags: ["프론트엔드", "서버 데이터 캐시"],
     video: { placeholder: "네트워크 탭 캡처, 요청 횟수 비교" },
     thumbnail: { placeholder: "네트워크 탭" },
     problem: [
-      "컴포넌트가 마운트될 때마다 같은 조회 API를 반복해서 불렀고, 댓글 BottomSheet를 열 때마다 같은 댓글을 다시 조회했습니다.",
-      "작성자 profileImg도 별도 API로 요청해, useEffect 의존성 때문에 재요청이 연달아 일어났습니다.",
+      "댓글 BottomSheet를 열고 닫을 때마다 게시글과 댓글 조회 API가 반복해서 호출됐습니다.",
+      "게시글을 쓰거나 지우고 댓글을 수정할 때도 같은 조회 요청이 여러 번 나갔습니다.",
     ],
-    cause: ["한 번 받아 온 서버 데이터를 담아 둘 캐시가 없었습니다."],
+    cause: [
+      "한 번 받아 온 서버 데이터를 담아 둘 캐시가 없어, 컴포넌트가 나타날 때마다 다시 요청했습니다.",
+      "댓글 창을 여닫는 상태나 갱신을 알리는 상태가 바뀔 때도 useEffect가 다시 실행되어 같은 요청을 보냈습니다.",
+    ],
     solution: [
       {
         type: "steps",
         items: [
-          "기존 Redux Toolkit 흐름과 맞는 RTK Query를 도입했습니다.",
-          "invalidateTags로 데이터를 바꾼 뒤 필요한 데이터만 다시 불러오도록 했습니다.",
-          "profileImg를 게시글과 댓글 응답에 함께 담고, useEffect로 하던 요청을 RTK Query hook으로 바꿨습니다.",
+          "이미 쓰던 Redux Toolkit에 포함된 RTK Query로 조회 결과를 캐시했습니다.",
+          "조회 결과에 태그를 붙이고, 데이터를 바꿨을 때만 invalidatesTags로 관련된 조회를 다시 요청하게 했습니다.",
+          "작성자 프로필 이미지를 게시글과 댓글 응답에 함께 담아 따로 요청하지 않게 했습니다.",
         ],
       },
-      { type: "code", code: "[핵심 코드: RTK Query endpoint와 invalidateTags 예시]" },
+      {
+        type: "code",
+        code: `// 조회: 결과를 캐시하고 게시글별 태그를 붙인다
+getComments: builder.query({
+  // …
+  providesTags: (result, error, arg) => [
+    { type: "Comment", id: arg.postId },
+  ],
+}),
+
+// 수정: 이 게시글의 댓글만 다시 요청한다
+updateComment: builder.mutation({
+  // …
+  invalidatesTags: (result, error, arg) => [
+    { type: "Comment", id: result.postId },
+  ],
+}),`,
+      },
+      {
+        type: "roles",
+        rows: [
+          {
+            feature: "캐시 도입",
+            point: "문제 발견, 도입 결정",
+            mine: "게시글과 댓글이 매번 다시 요청되는 것을 네트워크 탭으로 확인하고 캐시 도입을 결정",
+            ai: "Redux Toolkit을 쓰고 있으니 RTK Query가 적합하다고 제안, 캐시 코드 작성",
+          },
+          {
+            feature: "갱신 범위",
+            point: "갱신 방식 지시",
+            mine: "데이터를 바꾼 뒤 필요한 조회만 다시 요청하도록 태그 무효화 적용을 지시",
+            ai: "태그와 invalidatesTags 코드 작성",
+          },
+        ],
+      },
     ],
     result: [
-      "요청 수가 크게 줄었고, 댓글 BottomSheet는 다시 열면 캐시된 데이터를 바로 보여 줍니다.",
+      "같은 게시글의 댓글 BottomSheet를 닫았다가 다시 열 때 생기던 재조회 요청은 없어졌고, 데이터를 바꿀 때 나가는 조회 요청도 줄었습니다.",
       {
         type: "bars",
-        title: "요청 감소율 (개선 전 대비)",
+        title: "RTK Query 적용 전후 조회 요청 수",
         groups: [
-          { title: "게시글 생성", bars: [{ label: "감소율", value: "약 45%↓", percent: 45 }] },
-          { title: "게시글 삭제", bars: [{ label: "감소율", value: "약 75%↓", percent: 75 }] },
-          { title: "댓글 수정", bars: [{ label: "감소율", value: "약 78%↓", percent: 78 }] },
+          {
+            title: "게시글 생성 시 게시글 조회 (약 45% 감소)",
+            bars: [
+              { label: "개선 전", value: "11회", percent: 100, before: true },
+              { label: "개선 후", value: "6회", percent: 54.5 },
+            ],
+          },
+          {
+            title: "게시글 삭제 시 게시글 조회 (75% 감소)",
+            bars: [
+              { label: "개선 전", value: "8회", percent: 100, before: true },
+              { label: "개선 후", value: "2회", percent: 25 },
+            ],
+          },
+          {
+            title: "댓글 수정 시 댓글 조회 (77.8% 감소)",
+            bars: [
+              { label: "개선 전", value: "9회", percent: 100, before: true },
+              { label: "개선 후", value: "2회", percent: 22.2 },
+            ],
+          },
         ],
       },
       {
@@ -44,86 +309,69 @@ export const oneul: Episode[] = [
     learned: [{ type: "aside", text: "[작성]" }],
   },
   {
-    title: "반응 종류마다 늘어나는 Reaction endpoint",
-    summary: "endpoint 10개 → 1개 · 응답 약 85% 감소",
-    measured: true,
-    tags: ["백엔드", "프론트엔드", "데이터 구조"],
-    video: { placeholder: "Reaction 화면 녹화, 응답 크기 비교" },
-    thumbnail: { placeholder: "Reaction 화면" },
-    problem: [
-      "반응 5종을 반응, 취소로 나눠 endpoint가 10개였고, 반응 타입을 추가할 때마다 2개씩 늘어났습니다.",
-      "반응을 게시글 안 email 배열로 저장해 조회 응답이 커졌고(225~288B), 반응을 누르면 OurToday 전체가 다시 그려졌습니다(평균 4~14ms).",
-    ],
-    cause: [
-      "반응 데이터가 게시글 안 배열에 들어 있어, 화면이 배열 전체를 받아 내가 반응했는지 직접 비교해야 했습니다.",
-    ],
-    solution: [
-      {
-        type: "steps",
-        items: [
-          "Reaction을 별도 Collection으로 분리하고 Compound Index를 적용했습니다.",
-          "endpoint를 PUT /reaction 하나로 통합했습니다 (type + toggle).",
-          "Aggregation으로 reactionCount와 isReacted만 응답하게 했습니다.",
-          "화면에서는 endpointMap을 없애고, RTK Query 낙관적 업데이트(실패 시 롤백)와 React.memo를 적용했습니다.",
-        ],
-      },
-      { type: "code", code: "[핵심 코드: PUT /reaction과 낙관적 업데이트 예시]" },
-    ],
-    result: [
-      "endpoint를 10개에서 1개로, 게시글 조회 응답 크기를 약 85% 줄였습니다.",
-      {
-        type: "table",
-        title: "구조 변화",
-        rows: [
-          ["Reaction 저장", "게시글 안의 email 배열", "Reaction Collection 분리 (정규화)"],
-          ["조회 방식", "배열 전체를 받아 화면에서 비교", "Aggregation으로 count와 isReacted 반환"],
-          ["확장성", "낮음 (타입 추가마다 endpoint 추가)", "높음 (reaction type 필드만 추가)"],
-        ],
-      },
-      {
-        type: "note",
-        text: "게시글이 적은 환경이라 렌더 시간 차이는 미세했고, 데이터를 바꾼 뒤 다시 불러오는 요청을 낙관적 업데이트 중심으로 줄일 여지가 남았습니다.",
-      },
-    ],
-    learned: [{ type: "aside", text: "[작성]" }],
-  },
-  {
     title: "다시 쓰기 어려운 게시글 컴포넌트와 props drilling",
-    summary: "SearchPage 822줄 → 109줄",
+    summary: "검색 페이지 822줄 → 109줄",
     measured: true,
     tags: ["프론트엔드", "컴포넌트 설계"],
     video: { placeholder: "메인과 검색 화면 비교, React Profiler 캡처" },
     thumbnail: { placeholder: "검색 결과 화면" },
     problem: [
-      "기능 단위로 뭉친 게시글 컴포넌트는 검색 페이지에서 다시 쓸 수 없었고, 필요 이상의 props를 넘겨야 했습니다.",
-      "댓글을 수정하면 Reaction과 CommentContainer까지 다시 그려졌고, Modal과 BottomSheet 상태를 공유하려고 props drilling이 생겼습니다.",
+      "게시글 카드와 관련된 컴포넌트가 서로 강하게 묶여 있어, 검색 페이지와 베스트 게시글에서 다시 쓸 수 없었습니다. 검색 페이지에서는 검색 결과로 보여 줄 게시글 컴포넌트를 거의 새로 작성해야 했습니다.",
+      "게시글 목록과 게시글 하나를 그리는 컴포넌트의 역할을 구분하지 않아, 게시글 하나를 그리는 데 필요 없는 전체 게시글 데이터까지 props로 한 번 더 넘겼습니다.",
+      "탭 상태도 탭 버튼이 상위 페이지에 글자(text)로 알린 뒤, 목록과 카드를 거쳐 반응 컴포넌트까지 props로 넘겼습니다. 그중에는 받기만 하고 쓰지 않는 props도 있었습니다.",
     ],
-    cause: ["한 컴포넌트에 여러 기능과 상태가 함께 묶여 있어, 하위 상태가 바뀌면 상위 전체가 다시 그려졌습니다."],
+    cause: [
+      "한 컴포넌트에 여러 기능과 상태가 함께 묶여 있어, 일부만 떼어 쓰거나 따로 바꿀 수 없었습니다.",
+      "데이터가 상위에서 하위로 흐르는 React의 구조를 잘 모른 채 구현해, 상태를 어디에 두고 어느 컴포넌트까지 넘길지 정하지 못했습니다.",
+    ],
     solution: [
       {
         type: "steps",
         items: [
-          "OurTodayCardPost를 PostCard(Header, Content, Action)로 나누고, 댓글 수정 컴포넌트를 분리했습니다.",
-          "ModalSlice와 CommentUISlice로 상태를 나누고 React.memo를 적용했습니다.",
-          "작성과 수정을 PostEdit 하나로 합치고, Button, Avatar, Modal, BottomSheet를 공용 컴포넌트로 만들었습니다 (FSD 일부 차용).",
+          "컴포넌트 하나가 한 가지 역할만 맡도록(단일 책임 원칙) 게시글 카드를 PostCard와 Header, Content, Action으로 나눴습니다.",
+          "게시글 목록은 페이지가 맡고 PostCard에는 게시글 하나만 넘기며, 탭에서 고른 값은 Redux의 postSlice에 저장해 목록이 props 없이 바로 읽게 했습니다.",
+          "Button, Avatar, Modal, BottomSheet를 공용 컴포넌트로 만들었습니다 (FSD 일부 차용).",
         ],
       },
-      { type: "code", code: "[핵심 코드: PostCard 분리 구조 예시]" },
+      {
+        type: "code",
+        code: `const PostCard = ({ post, keyword }) => (
+  <PostContainer>
+    <PostHeader nickname={post.userNickname} isMine={post.isMine} /* … */ />
+    <PostContent keyword={keyword}>{post.content}</PostContent>
+    <PostAction postId={post._id} reactions={post.reactions} /* … */ />
+  </PostContainer>
+);
+
+// 우리의 오늘, 메인의 베스트 게시글
+<PostCard post={post} />
+
+// 검색 결과: 검색어만 더 넘기면 강조 표시된다
+<PostCard post={post} keyword={keyword} />`,
+      },
+      {
+        type: "roles",
+        rows: [
+          {
+            feature: "컴포넌트 분리",
+            point: "구조 설계",
+            mine: "PostCard를 Header, Content, Action으로 나누는 구조와 공용 컴포넌트 분리 기준을 직접 설계",
+            ai: "설계한 구조대로 코드 작성",
+          },
+          {
+            feature: "검색 결과 화면",
+            point: "재사용 방향 설정",
+            mine: "게시글 컴포넌트와 검색어 강조를 다른 화면과 함께 쓸 수 있도록 방향을 정함",
+            ai: "정한 방향대로 코드 작성",
+          },
+        ],
+      },
     ],
     result: [
-      "SearchPage가 822줄에서 109줄로 줄었고, 한 번 만든 게시글 컴포넌트를 메인과 검색 결과 화면에서 함께 씁니다.",
-      {
-        type: "table",
-        title: "구조 변화",
-        rows: [
-          ["댓글 수정 렌더링", "Reaction, CommentContainer, 전체 Comment Item", "수정 대상 Comment Item만"],
-          ["게시글 삭제 렌더링", "컨테이너와 관련 컴포넌트 전체", "ModalSlice로 DeleteConfirmModal 격리"],
-          ["컴포넌트 재사용성", "강결합, 외부 사용 어려움", "PostCard 독립, 메인과 검색에서 재사용"],
-        ],
-      },
+      "검색 페이지가 게시글 컴포넌트를 따로 작성하는 대신 PostCard를 재사용하면서 코드가 822줄에서 109줄로 약 87% 줄었고, 게시글 카드 하나를 우리의 오늘, 베스트 게시글, 검색 결과에서 함께 씁니다.",
       {
         type: "bars",
-        title: "SearchPage 코드 줄 수",
+        title: "검색 페이지 코드 줄 수",
         groups: [
           {
             bars: [
@@ -131,6 +379,20 @@ export const oneul: Episode[] = [
               { label: "개선 후", value: "109줄", percent: 13.3 },
             ],
           },
+        ],
+      },
+      {
+        type: "table",
+        title: "구조 변화",
+        rows: [
+          ["게시글 카드 재사용", "강하게 묶여 다른 화면에서 사용 어려움", "우리의 오늘, 베스트, 검색에서 재사용"],
+          ["카드에 넘기는 데이터", "게시글 하나와 전체 게시글 목록", "게시글 하나"],
+          [
+            "탭 상태 전달",
+            "상위 페이지를 거쳐 반응 컴포넌트까지 props로 전달",
+            "postSlice에 저장하고 목록이 바로 읽음",
+          ],
+          ["댓글 수정 렌더링", "Reaction, CommentContainer, 전체 Comment Item", "수정 대상 Comment Item만"],
         ],
       },
       { type: "note", text: "줄 수는 절대 지표가 아니라 변화를 보기 위한 참고값으로 활용했습니다." },

@@ -50,6 +50,13 @@
   --diagram-line: #4a515c;
   --diagram-group: rgba(255, 255, 255, 0.02);
   --diagram-icon: rgba(154, 168, 255, 0.12);
+  --code-foreground: var(--text-body);
+  --code-token-comment: var(--muted);
+  --code-token-punctuation: var(--text-sub);
+  --code-token-keyword: #d0a5f5;
+  --code-token-function: #8fb4f0;
+  --code-token-string-expression: #6fd3c7;
+  --code-token-constant: #e0a96d;
   --aura: rgba(154, 168, 255, 0.18);
   --aura-weak: rgba(154, 168, 255, 0.05);
   --amoeba-top: #c3cbff;
@@ -106,6 +113,13 @@
   --diagram-line: #a3abb5;
   --diagram-group: rgba(0, 0, 0, 0.015);
   --diagram-icon: rgba(0, 100, 255, 0.08);
+  --code-foreground: var(--text-body);
+  --code-token-comment: var(--muted);
+  --code-token-punctuation: var(--text-sub);
+  --code-token-keyword: #8b2fc9;
+  --code-token-function: #0050cc;
+  --code-token-string-expression: #0f766e;
+  --code-token-constant: #a8480a;
   --aura: rgba(0, 100, 255, 0.12);
   --aura-weak: rgba(0, 100, 255, 0.03);
   --amoeba-top: #8db6ff;

@@ -1,7 +1,9 @@
 import type { Block, Episode } from "@/entities/episode";
+import { CodeBlock } from "@/shared/ui/CodeBlock";
 import { CompareBars } from "@/shared/ui/CompareBars";
 import { CompareCard } from "@/shared/ui/CompareCard";
 import { CompareTable } from "@/shared/ui/CompareTable";
+import { RoleRows } from "@/shared/ui/RoleRows";
 
 const sections = [
   { key: "problem", eyebrow: "Problem", title: "문제" },
@@ -30,11 +32,7 @@ function BlockView({ block }: { block: Block }) {
         </ol>
       );
     case "code":
-      return (
-        <pre className="overflow-x-auto rounded-[8px] border border-line bg-surface-2 px-[24px] py-[20px] font-mono text-[14px] leading-[1.8] whitespace-pre-wrap text-muted">
-          {block.code}
-        </pre>
-      );
+      return <CodeBlock code={block.code} />;
     case "table":
       return (
         <CompareCard title={block.title}>
@@ -47,6 +45,8 @@ function BlockView({ block }: { block: Block }) {
           <CompareBars groups={block.groups} />
         </CompareCard>
       );
+    case "roles":
+      return <RoleRows rows={block.rows} />;
     case "checks":
       return (
         <CompareCard title={block.title}>
