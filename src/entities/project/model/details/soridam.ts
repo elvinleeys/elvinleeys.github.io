@@ -151,7 +151,7 @@ export const soridam: ProjectDetail = {
     { label: "지도 초기 로딩 LCP", before: "18~20초", after: "2.4~3.3초", replaced: true },
     { label: "마커 API 응답", before: "최대 2.9초", after: "20~30ms", replaced: true },
     { label: "지도 TBT", before: "2~3초", after: "330~700ms", replaced: true },
-    { label: "장소 상세 서버 처리", before: "O(N)", after: "약 30% 감소 · O(1)", replaced: true },
+    { label: "장소 상세 시간대별 통계 계산", before: "O(N)", after: "O(1)", replaced: true },
   ],
   retrospective: { good: "[작성]", bad: "[작성]", next: "[작성]" },
 };

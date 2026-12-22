@@ -28,7 +28,7 @@ export function EpisodeList({ slug, episodes }: { slug: string; episodes: Item[]
       title="문제 해결 에피소드"
       note={`총 ${episodes.length}화 · 누르면 원인부터 해결까지`}
     >
-      <ol ref={listRef} className="flex flex-col border-b border-line">
+      <ol ref={listRef} className={`flex flex-col border-b border-line ${label ? "max-md:pb-[16px]" : ""}`}>
         {episodes.map(({ title, summary, measured, thumbnail }, i) => (
           <li key={title} hidden={i >= shown} className={i >= 5 ? "animate-row-in" : ""}>
             <SwipeLink
