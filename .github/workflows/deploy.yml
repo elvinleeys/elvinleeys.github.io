@@ -24,13 +24,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - id: pages
-        uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm run build
-        env:
-          # <아이디>.github.io 저장소면 빈 값, 그 외엔 /<저장소명>
-          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
