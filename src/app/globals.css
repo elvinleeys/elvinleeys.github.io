@@ -134,6 +134,9 @@
 [data-project="soridam"] {
   --episode-video: #dff1e8;
 }
+[data-project="bovo"] {
+  --episode-video: #f6ecd9;
+}
 
 @theme inline {
   --font-sans: var(--font-pretendard), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;

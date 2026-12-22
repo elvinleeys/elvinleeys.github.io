@@ -6,8 +6,8 @@ export const bovo: Episode[] = [
     title: "API 요청마다 반복되던 토큰 확인과 재발급",
     summary: "토큰 첨부와 재발급을 Axios interceptor 한곳에서 처리",
     tags: ["프론트엔드", "인증"],
-    video: { placeholder: "네트워크 탭 캡처, 토큰 첨부" },
-    thumbnail: { placeholder: "네트워크 탭" },
+    video: { placeholder: "네트워크 탭 캡처, 토큰 첨부", src: "/videos/bovo/episode-1.mp4" },
+    thumbnail: { placeholder: "네트워크 탭", src: "/images/bovo/episode-1.webp" },
     problem: [
       "로그인은 access token과 refresh token을 함께 쓰는 JWT 방식이었습니다. access token은 요청할 때 신분을 증명하는 짧은 수명의 토큰이고, refresh token은 access token을 다시 발급받을 때 쓰는 토큰입니다.",
       "API를 요청할 때마다 토큰이 유효한지 확인하고, 만료됐으면 재발급받아 요청하는 코드가 필요해 요청 함수마다 같은 코드가 반복됐습니다.",
@@ -73,8 +73,8 @@ api.interceptors.request.use(async (config) => {
     summary: "10자 입력 시 폼 렌더링 21회 → 3~4회",
     measured: true,
     tags: ["프론트엔드", "렌더링 성능"],
-    video: { placeholder: "마이프로필 수정 화면, 리렌더링 하이라이트 캡처" },
-    thumbnail: { placeholder: "마이프로필 수정 화면" },
+    video: { placeholder: "마이프로필 수정 화면, 리렌더링 하이라이트 캡처", src: "/videos/bovo/episode-2.mp4" },
+    thumbnail: { placeholder: "마이프로필 수정 화면", src: "/images/bovo/episode-2.webp" },
     problem: [
       "마이프로필 수정 화면에는 닉네임, 새 비밀번호, 비밀번호 확인 칸이 있습니다. 이 중 한 칸에만 글자를 입력해도 나머지 칸까지 폼 전체가 다시 그려졌습니다.",
     ],
@@ -144,8 +144,8 @@ api.interceptors.request.use(async (config) => {
     title: "체크박스를 누르면 아코디언까지 열리는 이벤트 버블링",
     summary: "체크박스의 클릭 이벤트가 상위 요소로 전달되지 않게 차단",
     tags: ["프론트엔드", "이벤트 처리"],
-    video: { placeholder: "독서 기록 공유 모달, 체크박스 클릭 전후 비교" },
-    thumbnail: { placeholder: "독서 기록 공유 모달" },
+    video: { placeholder: "독서 기록 공유 모달, 체크박스 클릭 전후 비교", src: "/videos/bovo/episode-3.mp4" },
+    thumbnail: { placeholder: "독서 기록 공유 모달", src: "/images/bovo/episode-3.webp" },
     problem: [
       "독서 토론방(채팅)의 기록 공유 모달에서는 체크박스로 공유할 기록을 고르고, 아코디언을 펼쳐 내용을 자세히 봅니다. 아코디언은 제목을 누르면 내용이 펼쳐지는 UI입니다.",
       "두 요소가 겹쳐 있어, 체크박스만 눌러도 기록이 선택되면서 아코디언까지 함께 열렸습니다.",
