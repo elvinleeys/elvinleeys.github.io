@@ -14,7 +14,7 @@ export function ProjectOverview({ overview }: { overview: ProjectDetail["overvie
           <div className="flex flex-col gap-[12px]">
             {flows.map(({ label, steps }) => (
               <div
-                key={steps[0]}
+                key={steps.join()}
                 data-reveal
                 className="flex items-center gap-[14px] max-md:flex-col max-md:items-start max-md:gap-[8px]"
               >

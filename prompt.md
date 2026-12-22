@@ -278,3 +278,42 @@ agentblueprint
 ```
 일단 폴더를 삭제하고, redesign 브랜치 커밋해줘
 ```
+
+### 2026-12-22, Bovo 상세 페이지 오류 수정
+
+```
+bovo 프로젝트 상세 페이지 이동시 이런 에러가 발생하는데 해결해줘
+
+
+Encountered two children with the same key, `① 도서 검색`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+src\widgets\project-overview\ui\ProjectOverview.tsx (16:15) @ <anonymous>
+
+
+  14 |           <div className="flex flex-col gap-[12px]">
+  15 |             {flows.map(({ label, steps }) => (
+> 16 |               <div
+     |               ^
+  17 |                 key={steps[0]}
+  18 |                 data-reveal
+  19 |                 className="flex items-center gap-[14px] max-md:flex-col max-md:items-start max-md:gap-[8px]"
+Call Stack
+24
+
+Show 18 ignore-listed frame(s)
+div
+<anonymous>
+<anonymous>
+src\widgets\project-overview\ui\ProjectOverview.tsx (16:15)
+Array.map
+<anonymous>
+ProjectOverview
+src\widgets\project-overview\ui\ProjectOverview.tsx (15:20)
+ProjectDetailPage
+src\views\project-detail\ui\ProjectDetailPage.tsx (34:11)
+Page
+src\app\projects\[slug]\page.tsx (23:10)
+```
+
+```
+커밋해줘
+```
