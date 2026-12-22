@@ -46,7 +46,7 @@ src/
 | 층 | 슬라이스 예시 |
 |---|---|
 | app | `/`, `/projects/[slug]`, `/projects/[slug]/episodes/[no]` |
-| views | `home`, `project-detail`, `episode-detail` |
+| views | `home`, `project-detail`, `episode-detail`, `not-found` |
 | widgets | `site-header`, `hero-brain`, `project-carousel`, `timeline`, `awards`, `experience`, `contact`, `project-hero`, `role-table`, `tech-stack`, `arch-diagram`, `episode-list`, `episode-chapters` |
 | features | `theme-toggle`, `episode-pagination`(5화씩 더 보기), `video-preview`(카드 hover 미리보기), `scroll-reveal` |
 | entities | `project`(프로젝트 데이터), `episode`(에피소드 데이터) |

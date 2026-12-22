@@ -50,6 +50,13 @@
   --diagram-line: #4a515c;
   --diagram-group: rgba(255, 255, 255, 0.02);
   --diagram-icon: rgba(154, 168, 255, 0.12);
+  --aura: rgba(154, 168, 255, 0.18);
+  --aura-weak: rgba(154, 168, 255, 0.05);
+  --amoeba-top: #c3cbff;
+  --amoeba-bottom: #7f72e8;
+  --amoeba-line: #e1e5ff;
+  --amoeba-cheek: #ff9db8;
+  --amoeba-ink: #14172b;
 }
 
 [data-theme="light"] {
@@ -99,6 +106,13 @@
   --diagram-line: #a3abb5;
   --diagram-group: rgba(0, 0, 0, 0.015);
   --diagram-icon: rgba(0, 100, 255, 0.08);
+  --aura: rgba(0, 100, 255, 0.12);
+  --aura-weak: rgba(0, 100, 255, 0.03);
+  --amoeba-top: #8db6ff;
+  --amoeba-bottom: #2f66f5;
+  --amoeba-line: #c9dbff;
+  --amoeba-cheek: #ff8fb0;
+  --amoeba-ink: #14172b;
 }
 
 @theme inline {
@@ -153,6 +167,13 @@
   --animate-row-in: row-in 0.45s var(--ease-spring) both;
   --animate-title-up: title-up 0.9s var(--ease-out-soft) both;
   --animate-highlight-in: highlight-in 0.8s 1s var(--ease-out-soft) both;
+  --animate-aura-breath: aura-breath 7s ease-in-out infinite;
+  --animate-spark: spark 3.2s ease-in-out infinite;
+  --animate-amoeba-squish: amoeba-squish 2.6s ease-in-out infinite;
+  --animate-amoeba-blink: amoeba-blink 4.8s ease-in-out infinite;
+  --animate-amoeba-look: amoeba-look 6s ease-in-out infinite;
+  --animate-amoeba-mouth: amoeba-mouth 2.6s ease-in-out infinite;
+  --animate-amoeba-drop: amoeba-drop 2.6s ease-in-out infinite;
 }
 
 @keyframes title-up {
@@ -172,6 +193,83 @@
   from {
     opacity: 0;
     transform: translateY(12px);
+  }
+}
+
+/* 404 페이지 */
+@keyframes aura-breath {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes spark {
+  0%,
+  100% {
+    transform: scale(0.8) rotate(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.1) rotate(20deg);
+    opacity: 1;
+  }
+}
+
+@keyframes amoeba-squish {
+  30% {
+    transform: scale(1.045, 0.955);
+  }
+  60% {
+    transform: scale(0.97, 1.035) translateY(-2px);
+  }
+}
+
+@keyframes amoeba-blink {
+  0%,
+  44%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes amoeba-look {
+  0%,
+  18%,
+  100% {
+    transform: translate(0, 0);
+  }
+  28%,
+  42% {
+    transform: translate(-4px, 1px);
+  }
+  55%,
+  72% {
+    transform: translate(3px, -1px);
+  }
+}
+
+@keyframes amoeba-mouth {
+  30% {
+    transform: scale(1.15, 0.85);
+  }
+  60% {
+    transform: scale(0.9, 1.15);
+  }
+}
+
+@keyframes amoeba-drop {
+  50% {
+    transform: translateY(-4px);
   }
 }
 

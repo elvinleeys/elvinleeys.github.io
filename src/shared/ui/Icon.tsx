@@ -29,6 +29,7 @@ const line = {
   ),
   left: <path d="M15 4.5 7.5 12l7.5 7.5" />,
   right: <path d="M9 4.5 16.5 12 9 19.5" />,
+  home: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />,
   expand: <path d="M6 9l6 6 6-6" />,
   close: <path d="M6 6 18 18M18 6 6 18" />,
 } satisfies Record<string, ReactNode>;
