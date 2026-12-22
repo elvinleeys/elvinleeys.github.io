@@ -112,8 +112,8 @@ export const spacelog: ProjectDetail = {
       {
         feature: "비밀값 보호",
         point: "재발 방지",
-        mine: "환경변수가 GitHub에 올라가지 않도록 hook 구성을 지시, 내 실수로 Worker 서버 URL과 비밀 키가 프롬프트에 들어간 뒤 비밀값을 교체하고 같은 실수를 막는 hook을 지시",
-        ai: "환경변수 업로드를 막는 hook과, 환경변수 값, sk- 키, JWT 등을 작업 기록에서 제외하는 hook 작성",
+        mine: "환경변수가 GitHub에 올라가지 않도록 hook 구성을 지시, 내 실수로 Worker 서버 URL과 비밀 키가 프롬프트에 들어간 뒤 비밀값을 교체하고 같은 실수를 막는 장치를 지시",
+        ai: "환경변수 업로드를 막는 hook과, 환경변수 값, sk- 키, JWT 등이 든 프롬프트를 기록에서 제외하는 스크립트 작성",
       },
       {
         feature: "배포",

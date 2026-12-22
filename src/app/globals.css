@@ -137,6 +137,9 @@
 [data-project="bovo"] {
   --episode-video: #f6ecd9;
 }
+[data-project="spacelog"] {
+  --episode-video: #eae4f8;
+}
 
 @theme inline {
   --font-sans: var(--font-pretendard), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
