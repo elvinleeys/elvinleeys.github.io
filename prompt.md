@@ -260,3 +260,11 @@ agentblueprint
 ```
 우선 원하는대로 일단 작성이 됐고, 모든 시안이 완료되었다면 c:\portfolio\youngsub-portfolio-kit 내 파일들이 필요없기 때문에 삭제하고 gitignore에서도 해당 무시 항목을 지운뒤 커밋을 진행해줘
 ```
+
+```
+일단 README.md 파일을 현재 프로젝트에 맞추어 변경해줘
+```
+
+```
+일단 커밋만 진행해줘
+```

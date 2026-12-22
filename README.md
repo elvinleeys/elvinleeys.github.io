@@ -1,49 +1,95 @@
-# YOUNGSUB+ 포트폴리오 구현 키트
+# 이영섭(YOUNGSUB LEE) 포트폴리오
 
-Claude Design 캔버스의 시안을 VS Code에서 Next.js 사이트로 옮기기 위한 재료입니다.
+프론트엔드 개발자 이영섭의 포트폴리오 사이트입니다. 프로젝트 5개와, 각 프로젝트에서 문제를 해결한 과정을 에피소드 23화로 소개합니다.
 
-## 폴더 구성
+**사이트:** https://elvinleeys.github.io
+
+## 화면 구성
+
+| 화면 | 주소 | 내용 |
+|---|---|---|
+| 메인 | `/` | 3D 뇌, 프로젝트 캐러셀과 타임라인, 수상과 자격, 이력, 연락처 |
+| 프로젝트 상세 | `/projects/<프로젝트>/` | 소개, 주요 화면, 내 역할, 기술과 구조, 문제 해결, 결과와 회고 |
+| 에피소드 | `/projects/<프로젝트>/episodes/<화>/` | 문제, 원인, 해결 과정, 결과, 배운 점 |
+
+다크와 라이트 톤, 모바일 화면을 지원합니다. 운영체제에서 동작 줄이기를 켜면 애니메이션이 꺼집니다.
+
+## 소개하는 프로젝트
+
+| 프로젝트 | 설명 | 인원 |
+|---|---|---|
+| 오늘 | 질문에 답하며 하루를 기록하고 공감을 나누는 다이어리 커뮤니티 | 4인 팀 |
+| 소리담 | 소음을 직접 측정해 지도에 모으고, 조용한 장소를 찾는 웹 서비스 | 개인 (5인 팀에서 전환) |
+| Bovo | 템플릿 독서 기록, 퀘스트, 실시간 토론방으로 독서 습관을 만드는 서비스 | 8인 팀 |
+| AgentBlueprint | AI 에이전트가 코드를 쓰기 전에 컴포넌트 구조를 먼저 설계하는 도구 | 개인 |
+| Spacelog | 흩어진 기록을 모아 우주 화면과 검색으로 다시 찾고 AI로 정리하는 서비스 | 4인 팀 |
+
+## 기술 스택
+
+- **화면:** Next.js 16 (App Router, 정적 export), React 19, TypeScript
+- **스타일:** Tailwind CSS v4, CSS 변수로 다크와 라이트 전환
+- **3D:** three.js
+- **코드 검사:** ESLint, Prettier, Node.js 기본 테스트 도구
+- **배포:** GitHub Actions, GitHub Pages
+
+## 실행 방법
+
+Node.js 24를 기준으로 합니다.
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+```
+
+| 명령어 | 하는 일 |
+|---|---|
+| `npm run build` | 정적 파일을 `out/`에 생성 |
+| `npm run start` | 빌드한 `out/`을 로컬에서 확인 |
+| `npm run typecheck` | 타입 검사 |
+| `npm run lint` | ESLint 검사 (FSD import 방향 포함) |
+| `npm run format` | Prettier로 `src/` 정리 |
+| `npm test` | 데이터와 더 보기 계산 테스트 |
+
+## 내용 수정 방법
+
+내용은 화면 코드와 나뉘어 있어 아래 데이터 파일만 고치면 됩니다.
+
+| 바꿀 내용 | 파일 |
+|---|---|
+| 이름, 소개 문구, 연락처, 수상, 이력 | `src/entities/profile/model/profile.ts` |
+| 프로젝트 카드 | `src/entities/project/model/<프로젝트>.ts` |
+| 프로젝트 순서 | `src/entities/project/model/projects.ts` |
+| 프로젝트 상세 내용 | `src/entities/project/model/details/<프로젝트>.ts` |
+| 시스템 구성도 | `src/entities/project/model/architectures/<프로젝트>.ts` |
+| 에피소드 | `src/entities/episode/model/<프로젝트>.ts` |
+
+- **에피소드 추가:** 배열 뒤에 추가하면 페이지, 목록, 이전 화와 다음 화가 자동으로 만들어집니다. 6화부터는 "더 보기"로 나뉩니다.
+- **이미지와 영상:** `public/`에 파일을 넣고 데이터에 `/images/...`처럼 경로를 적습니다.
+- **이력서:** `profile.ts`의 `resume`에 PDF 경로를 적으면 버튼이 눌립니다.
+- 수정한 뒤 `npm test`로 빠진 이미지나 잘못된 데이터가 없는지 확인합니다.
+
+## 폴더 구조
+
+FSD(Feature-Sliced Design)로 코드를 역할별 층으로 나눴습니다. 위 층은 아래 층만 가져다 쓸 수 있고, ESLint가 이를 검사합니다.
 
 ```
-youngsub-portfolio-kit/
-├─ CLAUDE.md                  구현 규칙 (Next.js, FSD, 디자인 시스템 참조, ESLint)
-├─ brand.md                   브랜딩 (정체성, 문구, 강점, 말투)
-├─ design.md                  디자인 규칙 (색, 글꼴, 레이아웃, 컴포넌트, 모션)
-├─ prompt.md                  명령 스타일 요약 + 프롬프트 기록
-├─ docs/위임로그/이영섭.md      위임로그 (목표, 프롬프트, 결과, 검증, 수정, 배운점)
-├─ design-reference/
-│  ├─ html/                   시안 58쪽 (메인 2, 프로젝트 상세 10, 에피소드 46)
-│  └─ css/                    페이지별 CSS + tokens.css (색 토큰)
-└─ public/                    Next.js public 폴더에 그대로 복사
-   ├─ images/<프로젝트>/       히어로, 주요 화면 캡처 (webp)
-   ├─ images/main/            3D 뇌 포스터 (다크, 라이트)
-   ├─ videos/                 시연 영상 5개 (mp4) + 포스터 (webp)
-   ├─ icons/                  Material Symbols 아이콘 8개 (svg)
-   ├─ fonts/                  PretendardVariable.woff2
-   └─ vendor/three.min.js     시안의 3D 뇌용 (구현 때는 npm three 사용)
+src/
+├─ app/        라우트, 레이아웃, 전역 CSS
+├─ views/      페이지 단위 화면
+├─ widgets/    큰 화면 블록 (캐러셀, 이력, 구성도 등)
+├─ features/   사용자 동작 (톤 전환, 더 보기, 영상 미리보기 등)
+├─ entities/   프로젝트, 에피소드, 프로필 데이터
+└─ shared/     공용 UI와 함수
 ```
 
-## 시안 보는 법
+## 배포
 
-`design-reference/html/Main.html`을 브라우저로 열면 메인부터 상세, 에피소드까지 링크로 이동할 수 있습니다. VS Code의 Live Server 같은 확장으로 열면 영상까지 잘 재생됩니다.
+`main` 브랜치에 push하면 GitHub Actions가 빌드해 GitHub Pages에 배포합니다. 저장소의 Settings → Pages → Source가 "GitHub Actions"로 설정되어 있어야 합니다.
 
-- **파일 이름:** `Light`가 붙은 파일이 라이트 톤입니다. 에피소드는 `Episode<프로젝트><화>.html`입니다 (소리담은 프로젝트 이름 없이 `Episode2.html`).
-- **인라인 스타일:** 시안 HTML은 인라인 style이 많습니다. 구조와 값을 참고하고, 구현은 CLAUDE.md 규칙대로 Tailwind와 공용 컴포넌트로 다시 만드세요.
-- **스크립트:** 시안의 인터랙션(3D 뇌, 캐러셀, 탭, 챕터 진행률, 더 보기)은 각 HTML 맨 아래 `class Component`에 있습니다. 동작을 옮길 때 참고하세요.
-- **Google Fonts:** JetBrains Mono는 인터넷이 연결돼야 보입니다.
+## 문서
 
-## 시작 순서 (제안)
-
-1. `npx create-next-app@latest`로 TypeScript, App Router, Tailwind 프로젝트를 만듭니다.
-2. 이 키트의 `public/`을 프로젝트의 `public/`에, 문서 5개를 프로젝트 루트에 복사합니다.
-3. `design-reference/css/tokens.css`의 변수를 `src/app/globals.css`로 옮깁니다.
-4. Claude Code에서 CLAUDE.md를 읽힌 뒤, 메인부터 FSD 구조로 하나씩 옮깁니다.
-
-## 아직 채워야 할 것
-
-- **이메일:** 사이트 연락처 `[이메일 주소]` (PDF에는 herjun802@naver.com)
-- **LinkedIn 주소:** 시안과 프로필 기록이 서로 다릅니다 (brand.md 참고).
-- **결과와 회고:** 각 프로젝트의 잘한 점, 아쉬운 점 `[작성]`
-- **에피소드:** 핵심 코드 상자, 일부 배운 점 `[작성]`, 소리담 3화 측정값
-- **확인 필요:** AgentBlueprint hook 내용(PDF와 역할 표가 다름), Bovo MUI 비중 16.7%와 16.87%
-- **위임로그:** 배운점 칸
+- [design.md](design.md): 디자인 규칙
+- [brand.md](brand.md): 브랜딩과 문구
+- [CLAUDE.md](CLAUDE.md): AI와 작업할 때 지키는 규칙
+- [prompt.md](prompt.md): AI에게 입력한 프롬프트 기록
+- [위임로그](docs/위임로그/이영섭.md): AI에게 맡긴 작업과 검증, 수정 기록
