@@ -23,7 +23,7 @@
 | `--bar-before` | `#4A5058` | `#B8BEC6` | 비교 막대의 개선 전 |
 | `--team` | `#E8B86A` | `#B7791F` | 아키텍처의 팀원 구현 표시 |
 | `--code-token-*` | 예약어 `#D0A5F5`, 함수 `#8FB4F0`, 문자열 `#6FD3C7`, 이름과 값 `#E0A96D` | `#8B2FC9`, `#0050CC`, `#0F766E`, `#A8480A` | 핵심 코드 글자색. 주석은 `--muted` |
-| `--episode-video` | `#DFE8F7` | `#DFE8F7` | 에피소드 영상과 목록 장면의 배경. 소리담은 `#DFF1E8`, Bovo는 `#F6ECD9` (영상 배경색과 같아야 양옆이 이어진다) |
+| `--episode-video` | `#DFE8F7` | `#DFE8F7` | 에피소드 영상과 목록 장면의 배경. 소리담은 `#DFF1E8`, Bovo는 `#F6ECD9`, Spacelog는 `#EAE4F8` (영상 배경색과 같아야 양옆이 이어진다) |
 | `--aura`, `--aura-weak` | `rgba(154,168,255,.18)`, `.05` | `rgba(0,100,255,.12)`, `.03` | 404 배경 빛 |
 | `--amoeba-top`, `--amoeba-bottom` | `#C3CBFF`, `#7F72E8` | `#8DB6FF`, `#2F66F5` | 404 아메바 몸통 (테두리 `--amoeba-line`, 볼 `--amoeba-cheek`, 눈동자 `--amoeba-ink`) |
 | `--header-bg` | `rgba(10,11,13,.86)` | `rgba(247,248,250,.88)` | 고정 헤더 (blur 10px) |
