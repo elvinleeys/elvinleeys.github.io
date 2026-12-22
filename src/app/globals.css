@@ -1,0 +1,379 @@
+@import "tailwindcss";
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0b0d;
+  --surface: #111417;
+  --surface-2: #0e1013;
+  --chip: #1a1e23;
+  --line: #1c1f24;
+  --card-line: #2a2f36;
+  --border: #2a2f36;
+  --track: #2e343b;
+  --toggle: #1a1e23;
+  --text: #f2f4f5;
+  --text-body: #e3e7ea;
+  --text-sub: #c9ced3;
+  --muted: #9ba3ab;
+  --accent: #9aa8ff;
+  --accent-hover: #c7ceff;
+  --accent-text: #b8c1ff;
+  --accent-soft: rgba(154, 168, 255, 0.16);
+  --ambient: rgba(154, 168, 255, 0.09);
+  --ambient-weak: rgba(154, 168, 255, 0.045);
+  --bar-before: #4a5058;
+  --team: #e8b86a;
+  --gold: #e8d3a6;
+  --blue: #8fb4f0;
+  --teal: #6fd3c7;
+  --orange: #e0a96d;
+  --header-line: rgba(255, 255, 255, 0.06);
+  --hero-bg: #050607;
+  --hero-bar: #000000;
+  --hero-title: #ffffff;
+  --hero-text: #e6e9ec;
+  --hero-sub: #dde1e4;
+  --hero-chip: rgba(255, 255, 255, 0.08);
+  --hero-panel: rgba(5, 6, 7, 0.72);
+  --hero-header: rgba(5, 6, 7, 0.45);
+  --hero-header-scrolled: rgba(5, 6, 7, 0.92);
+  --brain-poster: url("/images/main/brain-poster-dark.webp");
+  --detail-panel: rgba(5, 6, 7, 0.9);
+  --table-head: #111417;
+  --table-feature: #0e1013;
+  --table-me: #121019;
+  --table-ai: #0c0d10;
+  --diagram-node: #161a1f;
+  --diagram-line: #4a515c;
+  --diagram-group: rgba(255, 255, 255, 0.02);
+  --diagram-icon: rgba(154, 168, 255, 0.12);
+  --code-foreground: var(--text-body);
+  --code-token-comment: var(--muted);
+  --code-token-punctuation: var(--text-sub);
+  --code-token-keyword: #d0a5f5;
+  --code-token-function: #8fb4f0;
+  --code-token-string-expression: #6fd3c7;
+  --code-token-constant: #e0a96d;
+  --episode-video: #dfe8f7;
+  --aura: rgba(154, 168, 255, 0.18);
+  --aura-weak: rgba(154, 168, 255, 0.05);
+  --amoeba-top: #c3cbff;
+  --amoeba-bottom: #7f72e8;
+  --amoeba-line: #e1e5ff;
+  --amoeba-cheek: #ff9db8;
+  --amoeba-ink: #14172b;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #eef1f4;
+  --chip: #eef1f4;
+  --line: #e2e6eb;
+  --card-line: #e2e6eb;
+  --border: #d5dbe1;
+  --track: #d5dbe1;
+  --toggle: #e9edf1;
+  --text: #111418;
+  --text-body: #2e353d;
+  --text-sub: #4a525b;
+  --muted: #5b636c;
+  --accent: #0064ff;
+  --accent-hover: #0050cc;
+  --accent-text: #0050cc;
+  --accent-soft: rgba(0, 100, 255, 0.1);
+  --ambient: rgba(0, 100, 255, 0.07);
+  --ambient-weak: rgba(0, 100, 255, 0.035);
+  --bar-before: #b8bec6;
+  --team: #b7791f;
+  --gold: #8a6a1f;
+  --blue: #7c3aed;
+  --teal: #0f766e;
+  --orange: #b45309;
+  --header-line: rgba(17, 20, 24, 0.08);
+  --hero-bg: #eef1f4;
+  --hero-bar: #ffffff;
+  --hero-title: #0b0d10;
+  --hero-text: #1f252b;
+  --hero-sub: #2e353d;
+  --hero-chip: rgba(17, 20, 24, 0.06);
+  --hero-panel: rgba(255, 255, 255, 0.8);
+  --hero-header: rgba(255, 255, 255, 0.6);
+  --hero-header-scrolled: rgba(255, 255, 255, 0.92);
+  --brain-poster: url("/images/main/brain-poster-light.webp");
+  --detail-panel: rgba(247, 248, 250, 0.93);
+  --table-head: #f3f5f7;
+  --table-feature: #ffffff;
+  --table-me: rgba(0, 100, 255, 0.04);
+  --table-ai: #fafbfc;
+  --diagram-node: #ffffff;
+  --diagram-line: #a3abb5;
+  --diagram-group: rgba(0, 0, 0, 0.015);
+  --diagram-icon: rgba(0, 100, 255, 0.08);
+  --code-foreground: var(--text-body);
+  --code-token-comment: var(--muted);
+  --code-token-punctuation: var(--text-sub);
+  --code-token-keyword: #8b2fc9;
+  --code-token-function: #0050cc;
+  --code-token-string-expression: #0f766e;
+  --code-token-constant: #a8480a;
+  --aura: rgba(0, 100, 255, 0.12);
+  --aura-weak: rgba(0, 100, 255, 0.03);
+  --amoeba-top: #8db6ff;
+  --amoeba-bottom: #2f66f5;
+  --amoeba-line: #c9dbff;
+  --amoeba-cheek: #ff8fb0;
+  --amoeba-ink: #14172b;
+}
+
+@theme inline {
+  --font-sans: var(--font-pretendard), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), var(--font-pretendard), monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-episode-video: var(--episode-video);
+  --color-surface-2: var(--surface-2);
+  --color-chip: var(--chip);
+  --color-line: var(--line);
+  --color-card-line: var(--card-line);
+  --color-border: var(--border);
+  --color-track: var(--track);
+  --color-toggle: var(--toggle);
+  --color-ink: var(--text);
+  --color-body: var(--text-body);
+  --color-sub: var(--text-sub);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-bar-before: var(--bar-before);
+  --color-team: var(--team);
+  --color-gold: var(--gold);
+  --color-blue: var(--blue);
+  --color-teal: var(--teal);
+  --color-orange: var(--orange);
+  --color-header-line: var(--header-line);
+  --color-hero-bg: var(--hero-bg);
+  --color-hero-bar: var(--hero-bar);
+  --color-hero-title: var(--hero-title);
+  --color-hero-text: var(--hero-text);
+  --color-hero-sub: var(--hero-sub);
+  --color-hero-chip: var(--hero-chip);
+  --color-hero-panel: var(--hero-panel);
+  --color-hero-header: var(--hero-header);
+  --color-hero-header-scrolled: var(--hero-header-scrolled);
+  --color-detail-panel: var(--detail-panel);
+  --color-table-head: var(--table-head);
+  --color-table-feature: var(--table-feature);
+  --color-table-me: var(--table-me);
+  --color-table-ai: var(--table-ai);
+  --color-diagram-node: var(--diagram-node);
+  --color-diagram-line: var(--diagram-line);
+  --color-diagram-group: var(--diagram-group);
+  --color-diagram-icon: var(--diagram-icon);
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-row-in: row-in 0.45s var(--ease-spring) both;
+  --animate-title-up: title-up 0.9s var(--ease-out-soft) both;
+  --animate-highlight-in: highlight-in 0.8s 1s var(--ease-out-soft) both;
+  --animate-aura-breath: aura-breath 7s ease-in-out infinite;
+  --animate-spark: spark 3.2s ease-in-out infinite;
+  --animate-amoeba-squish: amoeba-squish 2.6s ease-in-out infinite;
+  --animate-amoeba-blink: amoeba-blink 4.8s ease-in-out infinite;
+  --animate-amoeba-look: amoeba-look 6s ease-in-out infinite;
+  --animate-amoeba-mouth: amoeba-mouth 2.6s ease-in-out infinite;
+  --animate-amoeba-drop: amoeba-drop 2.6s ease-in-out infinite;
+}
+
+@keyframes title-up {
+  from {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+}
+
+@keyframes highlight-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* 404 페이지 */
+@keyframes aura-breath {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes spark {
+  0%,
+  100% {
+    transform: scale(0.8) rotate(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.1) rotate(20deg);
+    opacity: 1;
+  }
+}
+
+@keyframes amoeba-squish {
+  30% {
+    transform: scale(1.045, 0.955);
+  }
+  60% {
+    transform: scale(0.97, 1.035) translateY(-2px);
+  }
+}
+
+@keyframes amoeba-blink {
+  0%,
+  44%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes amoeba-look {
+  0%,
+  18%,
+  100% {
+    transform: translate(0, 0);
+  }
+  28%,
+  42% {
+    transform: translate(-4px, 1px);
+  }
+  55%,
+  72% {
+    transform: translate(3px, -1px);
+  }
+}
+
+@keyframes amoeba-mouth {
+  30% {
+    transform: scale(1.15, 0.85);
+  }
+  60% {
+    transform: scale(0.9, 1.15);
+  }
+}
+
+@keyframes amoeba-drop {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@layer base {
+  /* 크게 보기 창이 열려 있는 동안 뒤 화면을 멈춘다 */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    line-height: normal;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* 마우스를 따라가는 빛. 위치(--x, --y)는 PageEffects가 넣는다 */
+  .glow {
+    position: relative;
+    isolation: isolate;
+  }
+  .glow::before,
+  .glow::after {
+    content: "";
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .glow::before {
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(280px circle at var(--x, 50%) var(--y, 50%), var(--accent-soft), transparent 65%);
+  }
+  .glow::after {
+    inset: -1px;
+    padding: 1px;
+    background: radial-gradient(
+      220px circle at var(--x, 50%) var(--y, 50%),
+      color-mix(in srgb, var(--accent) 90%, transparent),
+      transparent 70%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+  .glow:hover::before,
+  .glow:hover::after {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .glow::before,
+    .glow::after {
+      display: none;
+    }
+  }
+
+  /* 스크롤 등장. 상태는 ScrollReveal이 넣는다 */
+  [data-rv] {
+    transition:
+      opacity 1s cubic-bezier(0.16, 0.6, 0.2, 1) var(--d, 0s),
+      transform 1s cubic-bezier(0.16, 0.6, 0.2, 1) var(--d, 0s) !important;
+  }
+  [data-rv="pre"] {
+    opacity: 0;
+    transform: translateY(48px) scale(0.97);
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
