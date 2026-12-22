@@ -545,3 +545,38 @@ GET /projects/soridam/ 200 in 198ms (next.js: 3ms, generate-params: 10ms, applic
 [browser] Image with src "/images/soridam/episode-1.webp" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
 Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
 ```
+
+### 2026-12-23, 소리담 작업 배포
+
+```
+redesign 브랜치에 푸시해줘
+```
+
+```
+main으로 합치는 PR 만들어줘
+```
+
+```
+2번 PR main에 병합해줘
+```
+
+### 2026-12-23, Bovo 문제 해결 에피소드
+
+```
+다음은 bovo 프로젝트의 문제 해결 에피소드로 아래 내용과 같은데 현재 포트폴리오 사이트의 문제 해결 에피소드 형식에 맞추어 작성해줘. 
+
+
+1. JWT access token · refresh token 방식에서 API 요청마다 토큰 유효성을 확인하고 재발급 후 재요청하는 코드가 반복되어, axios interceptor로 응답을 가로채 access token 만료(401) 시 refresh token으로 재발급한 뒤 원래 요청을 다시 보내도록 하여 불필요한 코드의 반복을 막음
+2. 마이프로필 수정 폼에서 닉네임 · 비밀번호 중 하나만 입력해도 폼 전체가 리렌더링되는 문제로, 입력값을 DOM이 직접 관리하는 react-hook-form을 도입해 useState 방식 대비 입력칸 하나에 10자 입력 시 폼 렌더링 횟수를 21회에서 3~4회로 감소
+3. 독서 토론방(채팅)에서 기록 공유 체크박스와 상세 보기 아코디언이 겹쳐 있어 하나만 클릭해도 두 동작이 함께 실행되는 이벤트 버블링이 발생해, event.stopPropagation()을 적용해 상위 요소로 이벤트가 전달되지 않도록 처리
+(형제 요소 분리로도 이벤트 버블링 현상을 막을 수 있었지만 MUI를 최대한 활용해야 한다는 생각에서 Accordion 컴포넌트를 활용하다 보니 event.stopPropagation 메소드를 사용하게 됨)
+```
+
+- 선택: "Bovo 에피소드는 지금 5화(토론방 통신 방식, EC2 WebSocket 연결 실패, 토큰 처리, 프로필 폼, 번들 분석)입니다. 보내 주신 3개는 토큰 처리와 프로필 폼을 다시 쓰고 체크박스 이벤트 버블링을 새로 넣는 내용입니다. 나머지 3화는 어떻게 할까요?" → "3화로 교체"
+- 선택: "토큰 처리: 보내 주신 내용은 '401 응답을 가로채 재발급 후 재요청'인데, 공개 저장소의 Auth.js는 요청을 보내기 전에 만료 시각을 확인해 미리 재발급합니다(401이 오면 재요청하지 않음). 또 실행해 보니 만료 시각이 지나면 재발급 요청도 같은 interceptor를 거쳐 끝없이 반복되고, 서버에는 요청이 가지 않았습니다. 어떻게 쓸까요?" → "현재 코드대로 쓰기"
+- 선택: "프로필 폼: 커밋 기록을 보면 이 화면은 처음부터 react-hook-form을 썼고, watch와 onChange 검사 때문에 전체가 다시 그려지던 것을 2025-04-27에 고쳤습니다. 직접 돌려 보니 useState 방식과 watch 방식 모두 10자에 20회(StrictMode), 고친 뒤에는 0~4회로 21회 → 3~4회와 비슷합니다. 개선 전을 무엇으로 쓸까요?" → "useState 방식"
+- 선택: "체크박스와 아코디언의 이벤트 버블링 해결에서 본인과 AI의 역할은 어떻게 나뉘었나요?" → "판단은 직접, 코드는 AI"
+
+```
+redesign 브랜치에 커밋해줘
+```
