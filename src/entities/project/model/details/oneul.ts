@@ -131,7 +131,6 @@ export const oneul: ProjectDetail = {
   ],
   metrics: [
     { label: "Reaction endpoint", before: "10개", after: "1개", replaced: true },
-    { label: "반응 API 응답 크기", before: "개선 전 대비", after: "약 85% 감소" },
     { label: "댓글 수정 시 댓글 조회", before: "9회", after: "2회", replaced: true },
     { label: "SearchPage 코드", before: "822줄", after: "109줄", replaced: true },
   ],
