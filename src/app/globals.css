@@ -130,6 +130,11 @@
   --amoeba-ink: #14172b;
 }
 
+/* 프로젝트마다 다른 에피소드 영상 배경색 */
+[data-project="soridam"] {
+  --episode-video: #dff1e8;
+}
+
 @theme inline {
   --font-sans: var(--font-pretendard), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), var(--font-pretendard), monospace;

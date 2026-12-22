@@ -28,7 +28,7 @@ export function EpisodeList({ slug, episodes }: { slug: string; episodes: Item[]
       title="문제 해결 에피소드"
       note={`총 ${episodes.length}화 · 누르면 원인부터 해결까지`}
     >
-      <ol ref={listRef} className="flex flex-col border-b border-line">
+      <ol ref={listRef} className={`flex flex-col border-b border-line ${label ? "max-md:pb-[16px]" : ""}`}>
         {episodes.map(({ title, summary, measured, thumbnail }, i) => (
           <li key={title} hidden={i >= shown} className={i >= 5 ? "animate-row-in" : ""}>
             <SwipeLink
@@ -52,6 +52,8 @@ export function EpisodeList({ slug, episodes }: { slug: string; episodes: Item[]
                 <PictureSlot
                   src={thumbnail.src}
                   placeholder="장면"
+                  // 에피소드에서 목록(#episodes)으로 돌아오면 첫 캡처가 LCP가 된다
+                  loading={i === 0 ? "eager" : undefined}
                   className="flex-[0_0_160px] rounded-[8px] p-[12px] text-[13px] max-md:basis-[88px]"
                 />
                 <span className="flex min-w-0 flex-1 flex-col gap-[6px]">

@@ -19,7 +19,7 @@ export function EpisodeDetailPage({ project, episodes, no }: { project: Project;
           <strong className="text-ink">{no}화</strong> / {episodes.length}화
         </span>
       </PageHeader>
-      <main>
+      <main data-project={slug}>
         <EpisodePlayer title={episode.title} video={episode.video} />
         <EpisodeChapters />
         <div className="mx-auto flex max-w-[1008px] flex-col gap-[72px] px-[24px] py-[72px] max-md:gap-[56px] max-md:px-[20px] max-md:py-[56px]">
