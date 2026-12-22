@@ -76,7 +76,7 @@ src/
 
 ## 자산과 성능
 
-- 정적 자산은 `public/`에 있습니다: `images/<project>/`, `videos/`, `fonts/`, `icons/`.
+- 정적 자산은 `public/`에 있습니다: `images/<project>/`, `videos/<project>/`(`demo.mp4`, `poster.webp`, `episode-<화>.mp4`), `fonts/`, `icons/`.
 - three.js는 npm `three` 패키지를 쓰고, 3D 뇌는 클라이언트 컴포넌트에서 동적 import로 불러옵니다.
 - 이미지는 `next/image`, 시연 영상은 `poster`와 `preload="metadata"`를 쓰고 화면에 보일 때 불러옵니다.
 - 폰트는 `public/fonts/PretendardVariable.woff2`를 `next/font/local`로 불러옵니다.

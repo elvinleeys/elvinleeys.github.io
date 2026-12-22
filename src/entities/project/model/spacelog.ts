@@ -11,8 +11,8 @@ export const spacelog: Project = {
   heroImage: "/images/spacelog/hero@2x.webp",
   heroImageMobile: "/images/spacelog/hero-mobile.webp",
   video: {
-    src: "/videos/spacelog-demo.mp4",
-    poster: "/videos/spacelog-poster.webp",
+    src: "/videos/spacelog/demo.mp4",
+    poster: "/videos/spacelog/poster.webp",
     previewStart: 22,
     previewLength: 20,
   },

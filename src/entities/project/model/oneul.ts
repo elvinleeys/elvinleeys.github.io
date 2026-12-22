@@ -11,8 +11,8 @@ export const oneul: Project = {
   heroImage: "/images/oneul/hero@2x.webp",
   heroImageMobile: "/images/oneul/hero-mobile.webp",
   video: {
-    src: "/videos/oneul-demo.mp4",
-    poster: "/videos/oneul-poster.webp",
+    src: "/videos/oneul/demo.mp4",
+    poster: "/videos/oneul/poster.webp",
     previewStart: 20.2,
     previewLength: 22,
   },

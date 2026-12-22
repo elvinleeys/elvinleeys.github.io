@@ -11,8 +11,8 @@ export const bovo: Project = {
   heroImage: "/images/bovo/hero@2x.webp",
   heroImageMobile: "/images/bovo/hero-mobile.webp",
   video: {
-    src: "/videos/bovo-demo.mp4",
-    poster: "/videos/bovo-poster.webp",
+    src: "/videos/bovo/demo.mp4",
+    poster: "/videos/bovo/poster.webp",
     previewStart: 22,
     previewLength: 22,
   },

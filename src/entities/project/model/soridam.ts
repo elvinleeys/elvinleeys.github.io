@@ -11,8 +11,8 @@ export const soridam: Project = {
   heroImage: "/images/soridam/hero@2x.webp",
   heroImageMobile: "/images/soridam/hero-mobile.webp",
   video: {
-    src: "/videos/soridam-demo.mp4",
-    poster: "/videos/soridam-poster.webp",
+    src: "/videos/soridam/demo.mp4",
+    poster: "/videos/soridam/poster.webp",
     previewStart: 16.9,
     previewLength: 22,
   },

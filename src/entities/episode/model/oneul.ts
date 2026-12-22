@@ -7,8 +7,11 @@ export const oneul: Episode[] = [
     summary: "endpoint 10개 → 1개",
     measured: true,
     tags: ["백엔드", "API 설계"],
-    video: { placeholder: "반응 API 통합 전후 비교" },
-    thumbnail: { placeholder: "Reaction API" },
+    video: {
+      placeholder: "반응 API 통합 전후 비교",
+      src: "/videos/oneul/episode-1.mp4",
+    },
+    thumbnail: { placeholder: "Reaction API", src: "/images/oneul/episode-1.webp" },
     problem: [
       "반응 5종마다 반응 API와 취소 API가 따로 있어 endpoint가 10개였습니다.",
       "반응 종류를 추가하거나 삭제할 때마다 API도 2개씩 함께 바꿔야 했습니다.",
@@ -72,8 +75,11 @@ const setOurTodayReaction = async (req, res) => {
     summary: "목록 전체 → 반응한 게시글만 리렌더링",
     measured: true,
     tags: ["프론트엔드", "렌더링 성능"],
-    video: { placeholder: "반응 클릭 화면 녹화, React Profiler 캡처" },
-    thumbnail: { placeholder: "Reaction 화면" },
+    video: {
+      placeholder: "반응 클릭 화면 녹화, React Profiler 캡처",
+      src: "/videos/oneul/episode-2.mp4",
+    },
+    thumbnail: { placeholder: "Reaction 화면", src: "/images/oneul/episode-2.webp" },
     problem: [
       "게시글 하나에 반응을 눌렀는데, 개발자 도구의 하이라이트 기능으로 보니 게시글 목록 전체가 다시 그려졌습니다. 이때 렌더링에 평균 4~14ms가 걸렸습니다.",
     ],
@@ -148,8 +154,11 @@ try {
     title: "내 반응을 찾으려고 배열 전체를 탐색",
     summary: "배열 탐색 → 인덱스 조회",
     tags: ["백엔드", "데이터 구조"],
-    video: { placeholder: "반응 저장 구조 비교" },
-    thumbnail: { placeholder: "Reaction 데이터" },
+    video: {
+      placeholder: "반응 저장 구조 비교",
+      src: "/videos/oneul/episode-3.mp4",
+    },
+    thumbnail: { placeholder: "Reaction 데이터", src: "/images/oneul/episode-3.webp" },
     problem: [
       "게시글 안에 반응 종류별로 사용자 이메일 배열을 두고, 배열에 내 이메일이 있는지로 반응 여부를 판단했습니다.",
       "내 반응을 확인하려면 배열을 처음부터 탐색해야 했습니다(게시글의 반응 수가 N개면 O(N)).",
@@ -211,8 +220,11 @@ reactionSchema.index(
     summary: "게시글 조회 11회 → 6회 / 댓글 조회 9회 → 2회",
     measured: true,
     tags: ["프론트엔드", "서버 데이터 캐시"],
-    video: { placeholder: "네트워크 탭 캡처, 요청 횟수 비교" },
-    thumbnail: { placeholder: "네트워크 탭" },
+    video: {
+      placeholder: "네트워크 탭 캡처, 요청 횟수 비교",
+      src: "/videos/oneul/episode-4.mp4",
+    },
+    thumbnail: { placeholder: "네트워크 탭", src: "/images/oneul/episode-4.webp" },
     problem: [
       "댓글 BottomSheet를 열고 닫을 때마다 게시글과 댓글 조회 API가 반복해서 호출됐습니다.",
       "게시글을 쓰거나 지우고 댓글을 수정할 때도 같은 조회 요청이 여러 번 나갔습니다.",
@@ -307,10 +319,14 @@ updateComment: builder.mutation({
     summary: "검색 페이지 822줄 → 109줄",
     measured: true,
     tags: ["프론트엔드", "컴포넌트 설계"],
-    video: { placeholder: "메인과 검색 화면 비교, React Profiler 캡처" },
-    thumbnail: { placeholder: "검색 결과 화면" },
+    video: {
+      placeholder: "메인과 검색 화면 비교, React Profiler 캡처",
+      src: "/videos/oneul/episode-5.mp4",
+    },
+    thumbnail: { placeholder: "검색 결과 화면", src: "/images/oneul/episode-5.webp" },
     problem: [
-      "게시글 카드와 관련된 컴포넌트가 서로 강하게 묶여 있어, 검색 페이지와 베스트 게시글에서 다시 쓸 수 없었습니다. 검색 페이지에서는 검색 결과로 보여 줄 게시글 컴포넌트를 거의 새로 작성해야 했습니다.",
+      "게시글 카드와 관련된 컴포넌트가 서로 강하게 묶여 있어 다른 화면에서 다시 쓰기 어려웠습니다. 검색 페이지에서는 검색 결과로 보여 줄 게시글 컴포넌트를 거의 새로 작성해야 했습니다.",
+      "메인 화면에 베스트 게시글을 넣을 때도, 다른 팀원이 복잡하게 얽힌 컴포넌트를 이해하기 어려워 가져다 쓰지 못했습니다.",
       "게시글 목록과 게시글 하나를 그리는 컴포넌트의 역할을 구분하지 않아, 게시글 하나를 그리는 데 필요 없는 전체 게시글 데이터까지 props로 한 번 더 넘겼습니다.",
       "탭 상태도 탭 버튼이 상위 페이지에 글자(text)로 알린 뒤, 목록과 카드를 거쳐 반응 컴포넌트까지 props로 넘겼습니다. 그중에는 받기만 하고 쓰지 않는 props도 있었습니다.",
     ],
@@ -324,6 +340,7 @@ updateComment: builder.mutation({
         items: [
           "컴포넌트 하나가 한 가지 역할만 맡도록(단일 책임 원칙) 게시글 카드를 PostCard와 Header, Content, Action으로 나눴습니다.",
           "게시글 목록은 페이지가 맡고 PostCard에는 게시글 하나만 넘기며, 탭에서 고른 값은 Redux의 postSlice에 저장해 목록이 props 없이 바로 읽게 했습니다.",
+          "카드 안의 구조를 모르는 팀원도 PostCard 하나에 게시글만 넘기면 메인에 베스트 게시글을 넣을 수 있게 했습니다.",
           "Button, Avatar, Modal, BottomSheet를 공용 컴포넌트로 만들었습니다 (FSD 일부 차용).",
         ],
       },
@@ -380,6 +397,7 @@ updateComment: builder.mutation({
         title: "구조 변화",
         rows: [
           ["게시글 카드 재사용", "강하게 묶여 다른 화면에서 사용 어려움", "우리의 오늘, 베스트, 검색에서 재사용"],
+          ["베스트 게시글에 넘기는 props", "게시글, 게시글 목록, 갱신 상태와 변경 함수", "게시글 하나"],
           ["카드에 넘기는 데이터", "게시글 하나와 전체 게시글 목록", "게시글 하나"],
           [
             "탭 상태 전달",

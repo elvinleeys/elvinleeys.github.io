@@ -3,7 +3,9 @@ import type { Episode } from "@/entities/episode";
 export function EpisodePlayer({ title, video }: { title: string; video: Episode["video"] }) {
   return (
     <div className="px-[56px] max-md:px-[16px]">
-      <div className="relative aspect-[16/7] overflow-hidden rounded-t-[8px] bg-surface text-[14px] text-muted">
+      <div
+        className={`relative aspect-[16/7] overflow-hidden rounded-t-[8px] text-[14px] text-muted max-md:aspect-video ${video.src ? "bg-episode-video" : "bg-surface"}`}
+      >
         {video.src ? (
           <video controls playsInline preload="metadata" src={video.src} aria-label={title} className="size-full" />
         ) : (

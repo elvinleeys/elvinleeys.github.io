@@ -57,6 +57,7 @@
   --code-token-function: #8fb4f0;
   --code-token-string-expression: #6fd3c7;
   --code-token-constant: #e0a96d;
+  --episode-video: #dfe8f7;
   --aura: rgba(154, 168, 255, 0.18);
   --aura-weak: rgba(154, 168, 255, 0.05);
   --amoeba-top: #c3cbff;
@@ -135,6 +136,7 @@
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-episode-video: var(--episode-video);
   --color-surface-2: var(--surface-2);
   --color-chip: var(--chip);
   --color-line: var(--line);

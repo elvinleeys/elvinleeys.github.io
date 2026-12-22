@@ -11,8 +11,8 @@ export const agentblueprint: Project = {
   heroImage: "/images/agentblueprint/hero@2x.webp",
   heroImageMobile: "/images/agentblueprint/hero-mobile.webp",
   video: {
-    src: "/videos/agentblueprint-demo.mp4",
-    poster: "/videos/agentblueprint-poster.webp",
+    src: "/videos/agentblueprint/demo.mp4",
+    poster: "/videos/agentblueprint/poster.webp",
     previewStart: 33,
     previewLength: 22,
   },
