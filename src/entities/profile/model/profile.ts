@@ -107,7 +107,7 @@ export const profile = {
   },
 
   // 이력서 PDF 경로. 비어 있으면 버튼은 보이지만 눌리지 않는다. (예: "/resume.pdf")
-  resume: "",
+  resume: "/resume.pdf",
 
   sections,
   projectsHint: "왼쪽부터 오래된 순 · 스크롤하거나 드래그해서 둘러보고, 카드를 누르면 상세로 이동합니다.",

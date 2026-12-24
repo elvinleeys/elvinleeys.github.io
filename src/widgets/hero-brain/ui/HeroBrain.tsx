@@ -61,6 +61,7 @@ export function HeroBrain() {
           </a>
           <a
             href={resume || undefined}
+            download
             role="link"
             aria-disabled={!resume || undefined}
             aria-label={resume ? "이력서 PDF 내려받기" : "이력서 PDF (준비 중)"}
