@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
+  other: { "pofol-verify": "pofol-verify-f0b786ec3e3cc53c" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
